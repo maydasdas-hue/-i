@@ -7,25 +7,37 @@ import { ProductCard, ProductCardData } from "@/components/ProductCard";
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [categories, brands, bestSellersRaw, newArrivalsRaw, reviews] = await Promise.all([
-    prisma.category.findMany({ orderBy: { sortOrder: "asc" } }),
-    prisma.brand.findMany({ orderBy: { name: "asc" } }),
-    prisma.product.findMany({
-      where: { isActive: true, isBestSeller: true },
-      take: 4,
-      include: { brand: true, category: true, attributes: true, variants: true, inventory: true, reviews: true },
-    }),
-    prisma.product.findMany({
-      where: { isActive: true, isNewArrival: true },
-      take: 4,
-      include: { brand: true, category: true, attributes: true, variants: true, inventory: true, reviews: true },
-    }),
-    prisma.review.findMany({
-      take: 3,
-      orderBy: { createdAt: "desc" },
-      include: { user: { select: { name: true } }, product: { select: { name: true, slug: true } } },
-    }),
-  ]);
+  let categories: Awaited<ReturnType<typeof prisma.category.findMany>> = [];
+  let brands: Awaited<ReturnType<typeof prisma.brand.findMany>> = [];
+  let bestSellersRaw: Awaited<ReturnType<typeof prisma.product.findMany<{ include: { brand: true; category: true; attributes: true; variants: true; inventory: true; reviews: true } }>>> = [];
+  let newArrivalsRaw: typeof bestSellersRaw = [];
+  let reviews: Awaited<ReturnType<typeof prisma.review.findMany<{ include: { user: { select: { name: true } }; product: { select: { name: true; slug: true } } } }>>> = [];
+  let dbError = false;
+
+  try {
+    [categories, brands, bestSellersRaw, newArrivalsRaw, reviews] = await Promise.all([
+      prisma.category.findMany({ orderBy: { sortOrder: "asc" } }),
+      prisma.brand.findMany({ orderBy: { name: "asc" } }),
+      prisma.product.findMany({
+        where: { isActive: true, isBestSeller: true },
+        take: 4,
+        include: { brand: true, category: true, attributes: true, variants: true, inventory: true, reviews: true },
+      }),
+      prisma.product.findMany({
+        where: { isActive: true, isNewArrival: true },
+        take: 4,
+        include: { brand: true, category: true, attributes: true, variants: true, inventory: true, reviews: true },
+      }),
+      prisma.review.findMany({
+        take: 3,
+        orderBy: { createdAt: "desc" },
+        include: { user: { select: { name: true } }, product: { select: { name: true, slug: true } } },
+      }),
+    ]);
+  } catch (err) {
+    console.error("HomePage DB connection error:", err);
+    dbError = true;
+  }
 
   const mapProduct = (p: typeof bestSellersRaw[number]): ProductCardData => ({
     id: p.id,
@@ -51,6 +63,11 @@ export default async function HomePage() {
 
   return (
     <div className="bg-white">
+      {dbError && (
+        <div className="bg-amber-50 border-b border-amber-200 px-4 py-3 text-center text-xs font-semibold text-amber-800">
+          ไม่สามารถเชื่อมต่อฐานข้อมูลได้ในขณะนี้ — กรุณาตรวจสอบค่า DATABASE_URL ใน Environment Variables ของ Vercel และรัน prisma db push / db:seed
+        </div>
+      )}
       {/* HERO SECTION */}
       <section className="relative overflow-hidden border-b border-slate-100 bg-gradient-to-b from-slate-50/70 to-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
