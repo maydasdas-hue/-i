@@ -1,13 +1,21 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
+import { DEMO_BRANDS } from "@/lib/demo-data";
 
 export async function GET() {
-  const brands = await prisma.brand.findMany({
-    orderBy: { name: "asc" },
-    include: { _count: { select: { products: true } } },
-  });
-  return NextResponse.json({ brands });
+  try {
+    if (!process.env.DATABASE_URL) {
+      return NextResponse.json({ brands: DEMO_BRANDS, demoMode: true });
+    }
+    const brands = await prisma.brand.findMany({
+      orderBy: { name: "asc" },
+      include: { _count: { select: { products: true } } },
+    });
+    return NextResponse.json({ brands });
+  } catch {
+    return NextResponse.json({ brands: DEMO_BRANDS, demoMode: true });
+  }
 }
 
 export async function POST(req: Request) {

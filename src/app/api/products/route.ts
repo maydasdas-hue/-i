@@ -2,10 +2,57 @@ import { NextRequest, NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
+import { DEMO_PRODUCTS } from "@/lib/demo-data";
+
+function filterDemoProducts(sp: URLSearchParams) {
+  const q = sp.get("q")?.trim().toLowerCase();
+  const category = sp.get("category")?.trim();
+  const brand = sp.get("brand")?.trim();
+  const minPrice = sp.get("minPrice") ? Number(sp.get("minPrice")) : undefined;
+  const maxPrice = sp.get("maxPrice") ? Number(sp.get("maxPrice")) : undefined;
+  const bestSeller = sp.get("bestSeller") === "true";
+  const newArrival = sp.get("newArrival") === "true";
+  const bladeSpeedClass = sp.get("bladeSpeedClass")?.trim();
+  const plyCount = sp.get("plyCount") ? Number(sp.get("plyCount")) : undefined;
+  const bladeComposition = sp.get("bladeComposition")?.trim();
+  const handleType = sp.get("handleType")?.trim();
+  const playStyle = sp.get("playStyle")?.trim();
+  const rubberType = sp.get("rubberType")?.trim();
+  const spongeHardness = sp.get("spongeHardness")?.trim();
+  const sort = sp.get("sort") || "newest";
+
+  const list = DEMO_PRODUCTS.filter((p) => {
+    if (q && !p.name.toLowerCase().includes(q) && !p.brand.name.toLowerCase().includes(q) && !p.sku.toLowerCase().includes(q)) return false;
+    if (category && p.category.slug !== category) return false;
+    if (brand && p.brand.slug !== brand) return false;
+    if (minPrice !== undefined && !Number.isNaN(minPrice) && p.price < minPrice) return false;
+    if (maxPrice !== undefined && !Number.isNaN(maxPrice) && p.price > maxPrice) return false;
+    if (bestSeller && !p.isBestSeller) return false;
+    if (newArrival && !p.isNewArrival) return false;
+    const a = p.attributes as Record<string, unknown> | null;
+    if (bladeSpeedClass && a?.bladeSpeedClass !== bladeSpeedClass) return false;
+    if (plyCount && !Number.isNaN(plyCount) && a?.plyCount !== plyCount) return false;
+    if (bladeComposition && a?.bladeComposition !== bladeComposition) return false;
+    if (playStyle && a?.playStyle !== playStyle) return false;
+    if (rubberType && a?.rubberType !== rubberType) return false;
+    if (spongeHardness && a?.spongeHardness !== spongeHardness) return false;
+    if (handleType && !p.variants.some((v) => "handleType" in v && v.handleType === handleType)) return false;
+    return true;
+  });
+
+  if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
+  else if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+  else if (sort === "bestseller") list.sort((a, b) => Number(b.isBestSeller) - Number(a.isBestSeller));
+
+  return list;
+}
 
 export async function GET(req: NextRequest) {
+  const sp = req.nextUrl.searchParams;
   try {
-    const sp = req.nextUrl.searchParams;
+    if (!process.env.DATABASE_URL) {
+      return NextResponse.json({ products: filterDemoProducts(sp), demoMode: true });
+    }
     const q = sp.get("q")?.trim();
     const category = sp.get("category")?.trim();
     const brand = sp.get("brand")?.trim();
@@ -124,7 +171,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ products: formatted });
   } catch (err) {
     console.error("GET /api/products error:", err);
-    return NextResponse.json({ error: "ไม่สามารถโหลดรายการสินค้าได้" }, { status: 500 });
+    return NextResponse.json({ products: filterDemoProducts(sp), demoMode: true });
   }
 }
 

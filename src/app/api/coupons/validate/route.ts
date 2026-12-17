@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { DEMO_COUPONS } from "@/lib/demo-data";
 
 export async function POST(req: Request) {
   try {
@@ -8,8 +9,24 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "กรุณากรอกโค้ดส่วนลด" }, { status: 400 });
     }
 
+    const upperCode = String(code).trim().toUpperCase();
+    const sub = Number(subtotal || 0);
+
+    if (!process.env.DATABASE_URL) {
+      const dc = DEMO_COUPONS.find((c) => c.code === upperCode);
+      if (!dc) return NextResponse.json({ error: "ไม่พบโค้ดส่วนลดนี้" }, { status: 404 });
+      if (sub < dc.minOrderAmount) {
+        return NextResponse.json({ error: `ยอดสั่งซื้อขั้นต่ำคือ ฿${dc.minOrderAmount.toLocaleString()}` }, { status: 400 });
+      }
+      const discountAmount =
+        dc.type === "PERCENTAGE" ? Math.round((sub * dc.value) / 100) : dc.type === "FIXED" ? Math.min(sub, dc.value) : 0;
+      return NextResponse.json({
+        coupon: { ...dc, discountAmount, freeShipping: dc.type === "FREE_SHIPPING" },
+      });
+    }
+
     const coupon = await prisma.coupon.findUnique({
-      where: { code: String(code).trim().toUpperCase() },
+      where: { code: upperCode },
     });
 
     if (!coupon || !coupon.isActive) {
@@ -24,7 +41,6 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "โค้ดส่วนลดถูกใช้ครบจำนวนสิทธิ์แล้ว" }, { status: 400 });
     }
 
-    const sub = Number(subtotal || 0);
     const minAmount = Number(coupon.minOrderAmount);
     if (sub < minAmount) {
       return NextResponse.json(

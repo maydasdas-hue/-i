@@ -1,13 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth";
+import { DEMO_PRODUCTS } from "@/lib/demo-data";
 
 export async function GET(
   _req: NextRequest,
   context: { params: Promise<{ slug: string }> }
 ) {
+  const { slug } = await context.params;
+  const fallback = () => {
+    const found = DEMO_PRODUCTS.find((p) => p.slug === slug || p.id === slug);
+    if (!found) return NextResponse.json({ error: "ไม่พบสินค้า" }, { status: 404 });
+    const related = DEMO_PRODUCTS.filter((p) => p.category.id === found.category.id && p.id !== found.id).slice(0, 4);
+    return NextResponse.json({ product: { ...found, reviews: [] }, related, demoMode: true });
+  };
+
   try {
-    const { slug } = await context.params;
+    if (!process.env.DATABASE_URL) return fallback();
     const product = await prisma.product.findFirst({
       where: { OR: [{ slug }, { id: slug }] },
       include: {
@@ -60,7 +69,7 @@ export async function GET(
     });
   } catch (err) {
     console.error("GET /api/products/[slug] error:", err);
-    return NextResponse.json({ error: "เกิดข้อผิดพลาดในการดึงข้อมูลสินค้า" }, { status: 500 });
+    return fallback();
   }
 }
 

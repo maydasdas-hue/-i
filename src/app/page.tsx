@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Wrench, ShieldCheck, Truck, Award, Star, Sparkles } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { ProductCard, ProductCardData } from "@/components/ProductCard";
+import { DEMO_BRANDS, DEMO_CATEGORIES, DEMO_PRODUCTS } from "@/lib/demo-data";
 
 export const dynamic = "force-dynamic";
 
@@ -58,8 +59,17 @@ export default async function HomePage() {
     attributes: p.attributes,
   });
 
-  const bestSellers = bestSellersRaw.map(mapProduct);
-  const newArrivals = newArrivalsRaw.map(mapProduct);
+  if (dbError) {
+    categories = DEMO_CATEGORIES.map((c) => ({ ...c, imageUrl: null, createdAt: new Date() }));
+    brands = DEMO_BRANDS.map((b) => ({ ...b, logoUrl: null, description: null, createdAt: new Date() }));
+  }
+
+  const bestSellers = dbError
+    ? (DEMO_PRODUCTS.filter((p) => p.isBestSeller).slice(0, 4) as unknown as ProductCardData[])
+    : bestSellersRaw.map(mapProduct);
+  const newArrivals = dbError
+    ? (DEMO_PRODUCTS.filter((p) => p.isNewArrival).slice(0, 4) as unknown as ProductCardData[])
+    : newArrivalsRaw.map(mapProduct);
 
   return (
     <div className="bg-white">
