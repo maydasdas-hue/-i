@@ -3,6 +3,7 @@ import { OrderStatus, PaymentMethod, PaymentStatus } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { analyzeRacketCompatibility } from "@/lib/compatibility";
+import { DEMO_COUPONS, DEMO_PRODUCTS, DEMO_SHIPPING_METHODS } from "@/lib/demo-data";
 
 export async function GET() {
   const user = await getCurrentUser();
@@ -67,6 +68,54 @@ export async function POST(req: Request) {
     }
     if (!shippingName || !shippingPhone || !shippingAddress || !shippingMethodId) {
       return NextResponse.json({ error: "กรุณากรอกข้อมูลจัดส่งให้ครบถ้วน" }, { status: 400 });
+    }
+
+    if (!process.env.DATABASE_URL) {
+      const demoShip = DEMO_SHIPPING_METHODS.find((m) => m.id === shippingMethodId) || DEMO_SHIPPING_METHODS[0];
+      let subtotal = 0;
+      for (const item of items) {
+        const qty = Math.max(1, Number(item.quantity || 1));
+        if (item.type === "CUSTOM_RACKET" && item.customRacket) {
+          const cr = item.customRacket;
+          const b = DEMO_PRODUCTS.find((p) => p.id === cr.bladeId);
+          const r = DEMO_PRODUCTS.find((p) => p.id === cr.redRubberId);
+          const bk = DEMO_PRODUCTS.find((p) => p.id === cr.blackRubberId);
+          const srv = Array.isArray(cr.services)
+            ? cr.services.reduce((s: number, x: { price?: number }) => s + Number(x.price || 0), 0)
+            : 0;
+          subtotal += ((b?.price || 0) + (r?.price || 0) + (bk?.price || 0) + srv) * qty;
+        } else {
+          const prod = DEMO_PRODUCTS.find((p) => p.id === item.productId);
+          subtotal += (prod?.price || Number(item.unitPrice || 0)) * qty;
+        }
+      }
+      let discountAmount = 0;
+      let shippingCost = demoShip.baseCost;
+      if (couponCode) {
+        const c = DEMO_COUPONS.find((x) => x.code === String(couponCode).trim().toUpperCase());
+        if (c && subtotal >= c.minOrderAmount) {
+          if (c.type === "PERCENTAGE") discountAmount = Math.round((subtotal * c.value) / 100);
+          else if (c.type === "FIXED") discountAmount = Math.min(subtotal, c.value);
+          else if (c.type === "FREE_SHIPPING") shippingCost = 0;
+        }
+      }
+      const totalAmount = Math.max(0, subtotal - discountAmount + shippingCost);
+      const orderNumber = `PP-DEMO-${Math.floor(100000 + Math.random() * 900000)}`;
+      return NextResponse.json(
+        {
+          demoMode: true,
+          order: {
+            id: orderNumber,
+            orderNumber,
+            status: slipUrl ? "PAYMENT_VERIFICATION" : "PENDING_PAYMENT",
+            subtotal,
+            discountAmount,
+            shippingCost,
+            totalAmount,
+          },
+        },
+        { status: 201 }
+      );
     }
 
     const shippingMethod = await prisma.shippingMethod.findUnique({ where: { id: shippingMethodId } });

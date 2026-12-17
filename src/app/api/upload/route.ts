@@ -20,13 +20,18 @@ export async function POST(req: Request) {
 
     const ext = file.name.split(".").pop()?.replace(/[^a-zA-Z0-9]/g, "") || "png";
     const filename = `pp-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-    const uploadDir = path.join(process.cwd(), "public", "uploads");
-    fs.mkdirSync(uploadDir, { recursive: true });
-
     const buffer = Buffer.from(await file.arrayBuffer());
-    fs.writeFileSync(path.join(uploadDir, filename), buffer);
 
-    return NextResponse.json({ url: `/uploads/${filename}` });
+    try {
+      const uploadDir = path.join(process.cwd(), "public", "uploads");
+      fs.mkdirSync(uploadDir, { recursive: true });
+      fs.writeFileSync(path.join(uploadDir, filename), buffer);
+      return NextResponse.json({ url: `/uploads/${filename}` });
+    } catch {
+      // Serverless read-only filesystem fallback (e.g. Vercel)
+      const dataUrl = `data:${file.type};base64,${buffer.toString("base64")}`;
+      return NextResponse.json({ url: dataUrl });
+    }
   } catch (err) {
     console.error("Upload error:", err);
     return NextResponse.json({ error: "อัปโหลดไฟล์ไม่สำเร็จ" }, { status: 500 });
