@@ -1,0 +1,364 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAYMENT_VERIFICATION
+  PREPARING_ORDER
+  ASSEMBLING_RACKET
+  SHIPPING
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  PROMPTPAY
+  CREDIT_CARD
+  BANK_TRANSFER
+  SLIP_UPLOAD
+}
+
+enum PaymentStatus {
+  PENDING
+  VERIFIED
+  FAILED
+}
+
+enum CouponType {
+  PERCENTAGE
+  FIXED
+  FREE_SHIPPING
+}
+
+model Role {
+  id          String   @id @default(cuid())
+  name        String   @unique // ADMIN, CUSTOMER
+  description String?
+  users       User[]
+  createdAt   DateTime @default(now())
+
+  @@map("roles")
+}
+
+model User {
+  id            String         @id @default(cuid())
+  name          String
+  email         String         @unique
+  passwordHash  String?
+  phone         String?
+  avatarUrl     String?
+  googleId      String?        @unique
+  roleId        String
+  role          Role           @relation(fields: [roleId], references: [id])
+  addresses     Address[]
+  orders        Order[]
+  reviews       Review[]
+  wishlists     Wishlist[]
+  customRackets CustomRacket[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@map("users")
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  imageUrl    String?
+  sortOrder   Int       @default(0)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+
+  @@map("categories")
+}
+
+model Brand {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  slug        String    @unique
+  country     String?
+  logoUrl     String?
+  description String?
+  products    Product[]
+  createdAt   DateTime  @default(now())
+
+  @@map("brands")
+}
+
+model Product {
+  id                    String                  @id @default(cuid())
+  name                  String
+  slug                  String                  @unique
+  sku                   String                  @unique
+  description           String                  @db.Text
+  price                 Decimal                 @db.Decimal(10, 2)
+  compareAtPrice        Decimal?                @db.Decimal(10, 2)
+  images                Json
+  isBestSeller          Boolean                 @default(false)
+  isNewArrival          Boolean                 @default(false)
+  isActive              Boolean                 @default(true)
+  categoryId            String
+  category              Category                @relation(fields: [categoryId], references: [id])
+  brandId               String
+  brand                 Brand                   @relation(fields: [brandId], references: [id])
+  attributes            ProductAttribute?
+  variants              ProductVariant[]
+  inventory             Inventory[]
+  orderItems            OrderItem[]
+  reviews               Review[]
+  wishlists             Wishlist[]
+  customRacketParts     CustomRacketComponent[]
+  createdAt             DateTime                @default(now())
+  updatedAt             DateTime                @updatedAt
+
+  @@index([categoryId])
+  @@index([brandId])
+  @@map("products")
+}
+
+model ProductAttribute {
+  id               String  @id @default(cuid())
+  productId        String  @unique
+  product          Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  // Blade attributes
+  bladeSpeedClass  String? // OFF+, OFF, ALL+, ALL, ALL-
+  plyCount         Int?
+  bladeComposition String? // Wood, Carbon, ALC, ZLC
+  handleOptions    String? // FL,ST,AN
+  // Rubber attributes
+  playStyle        String? // Offensive, Defensive, Allround
+  rubberType       String? // Inverted, Short Pips, Long Pips, Anti
+  spongeThickness  String? // 1.8mm, 2.0mm, 2.1mm, MAX
+  spongeHardness   String? // Soft, Medium, Hard, Extra Hard
+  // Shared performance ratings (0 - 100)
+  speedRating      Int?
+  spinRating       Int?
+  controlRating    Int?
+  weightGrams      Int?
+
+  @@map("product_attributes")
+}
+
+model ProductVariant {
+  id                String                  @id @default(cuid())
+  productId         String
+  product           Product                 @relation(fields: [productId], references: [id], onDelete: Cascade)
+  name              String                  // e.g. "FL", "ST", "Red / 2.1mm"
+  sku               String                  @unique
+  priceDelta        Decimal                 @default(0) @db.Decimal(10, 2)
+  handleType        String?                 // FL, ST, AN
+  color             String?                 // Red, Black
+  thickness         String?                 // 1.8mm, 2.0mm, 2.1mm, MAX
+  inventory         Inventory?
+  orderItems        OrderItem[]
+  customRacketParts CustomRacketComponent[]
+
+  @@index([productId])
+  @@map("product_variants")
+}
+
+model Inventory {
+  id                String          @id @default(cuid())
+  productId         String
+  product           Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  variantId         String?         @unique
+  variant           ProductVariant? @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  quantity          Int             @default(0)
+  lowStockThreshold Int             @default(5)
+  updatedAt         DateTime        @updatedAt
+
+  @@index([productId])
+  @@map("inventory")
+}
+
+model Address {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  label      String   @default("Home")
+  fullName   String
+  phone      String
+  line1      String
+  subdistrict String?
+  district   String?
+  province   String
+  postalCode String
+  isDefault  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  @@index([userId])
+  @@map("addresses")
+}
+
+model ShippingMethod {
+  id            String   @id @default(cuid())
+  name          String   @unique
+  description   String?
+  baseCost      Decimal  @db.Decimal(10, 2)
+  estimatedDays String
+  isActive      Boolean  @default(true)
+  orders        Order[]
+
+  @@map("shipping")
+}
+
+model Coupon {
+  id             String     @id @default(cuid())
+  code           String     @unique
+  description    String?
+  type           CouponType
+  value          Decimal    @db.Decimal(10, 2)
+  minOrderAmount Decimal    @default(0) @db.Decimal(10, 2)
+  maxUses        Int?
+  usedCount      Int        @default(0)
+  isActive       Boolean    @default(true)
+  expiresAt      DateTime?
+  createdAt      DateTime   @default(now())
+
+  @@map("coupons")
+}
+
+model Order {
+  id               String          @id @default(cuid())
+  orderNumber      String          @unique
+  userId           String?
+  user             User?           @relation(fields: [userId], references: [id], onDelete: SetNull)
+  status           OrderStatus     @default(PENDING_PAYMENT)
+  subtotal         Decimal         @db.Decimal(10, 2)
+  discountAmount   Decimal         @default(0) @db.Decimal(10, 2)
+  shippingCost     Decimal         @default(0) @db.Decimal(10, 2)
+  totalAmount      Decimal         @db.Decimal(10, 2)
+  couponCode       String?
+  shippingMethodId String?
+  shippingMethod   ShippingMethod? @relation(fields: [shippingMethodId], references: [id])
+  trackingNumber   String?
+  shippingName     String
+  shippingPhone    String
+  shippingAddress  String          @db.Text
+  notes            String?         @db.Text
+  items            OrderItem[]
+  payments         Payment[]
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@map("orders")
+}
+
+model OrderItem {
+  id             String          @id @default(cuid())
+  orderId        String
+  order          Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId      String?
+  product        Product?        @relation(fields: [productId], references: [id], onDelete: SetNull)
+  variantId      String?
+  variant        ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  customRacketId String?
+  customRacket   CustomRacket?   @relation(fields: [customRacketId], references: [id], onDelete: SetNull)
+  title          String
+  quantity       Int
+  unitPrice      Decimal         @db.Decimal(10, 2)
+  totalPrice     Decimal         @db.Decimal(10, 2)
+
+  @@index([orderId])
+  @@map("order_items")
+}
+
+model CustomRacket {
+  id                String                  @id @default(cuid())
+  userId            String?
+  user              User?                   @relation(fields: [userId], references: [id], onDelete: SetNull)
+  name              String
+  totalPrice        Decimal                 @db.Decimal(10, 2)
+  compatibilityNote String?                 @db.Text
+  speedScore        Int                     @default(0)
+  spinScore         Int                     @default(0)
+  controlScore      Int                     @default(0)
+  components        CustomRacketComponent[]
+  orderItems        OrderItem[]
+  createdAt         DateTime                @default(now())
+
+  @@map("custom_rackets")
+}
+
+model CustomRacketComponent {
+  id             String          @id @default(cuid())
+  customRacketId String
+  customRacket   CustomRacket    @relation(fields: [customRacketId], references: [id], onDelete: Cascade)
+  role           String          // BLADE, RED_RUBBER, BLACK_RUBBER, SERVICE
+  productId      String?
+  product        Product?        @relation(fields: [productId], references: [id], onDelete: SetNull)
+  variantId      String?
+  variant        ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  label          String
+  price          Decimal         @db.Decimal(10, 2)
+
+  @@index([customRacketId])
+  @@map("custom_racket_components")
+}
+
+model Payment {
+  id             String        @id @default(cuid())
+  orderId        String
+  order          Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  method         PaymentMethod
+  status         PaymentStatus @default(PENDING)
+  amount         Decimal       @db.Decimal(10, 2)
+  slipUrl        String?
+  transactionRef String?
+  note           String?
+  verifiedAt     DateTime?
+  createdAt      DateTime      @default(now())
+
+  @@index([orderId])
+  @@map("payments")
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rating    Int
+  comment   String   @db.Text
+  createdAt DateTime @default(now())
+
+  @@index([productId])
+  @@map("reviews")
+}
+
+model Wishlist {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
+  @@map("wishlists")
+}
+
+model Banner {
+  id        String   @id @default(cuid())
+  title     String
+  subtitle  String?
+  imageUrl  String
+  linkUrl   String?
+  position  String   @default("PROMO") // HERO, PROMO
+  isActive  Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@map("banners")
+}
