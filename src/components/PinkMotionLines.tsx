@@ -22,7 +22,7 @@ export function PinkMotionLines() {
 
   return (
     <div
-      className="fixed inset-0 pointer-events-none overflow-hidden z-0"
+      className="absolute inset-0 pointer-events-none overflow-hidden z-0"
       aria-hidden="true"
     >
       <svg
