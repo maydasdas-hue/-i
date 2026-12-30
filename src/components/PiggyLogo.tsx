@@ -9,15 +9,19 @@ interface LogoProps {
 }
 
 export function PiggyLogo({ className = "", showText = true, size = "md" }: LogoProps) {
-  const dimClass = size === "sm" ? "w-8 h-8" : size === "lg" ? "w-12 h-12" : "w-9 h-9";
+  const dimClass = size === "sm" ? "w-9 h-9" : size === "lg" ? "w-16 h-16" : "w-11 h-11";
 
   return (
-    <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
-      <img
-        src="/images/shop-profile.jpg"
-        alt="ARNON SHOP Profile"
-        className={`${dimClass} rounded-full object-cover object-top ring-2 ring-rose-600/80 shadow-sm shrink-0`}
-      />
+    <div className={`inline-flex items-center gap-3 select-none ${className}`}>
+      <div
+        className={`${dimClass} rounded-full overflow-hidden ring-2 ring-rose-600/85 shadow-sm shrink-0 bg-slate-100`}
+      >
+        <img
+          src="/images/shop-profile.jpg"
+          alt="ARNON SHOP Profile"
+          className="w-full h-full object-cover object-[50%_56%] scale-[2.1]"
+        />
+      </div>
 
       {showText && (
         <div className="flex flex-col leading-none">
