@@ -80,33 +80,31 @@ export default async function HomePage() {
         </div>
       )}
       {/* HERO SECTION */}
-      <section className="relative overflow-hidden border-b border-slate-100 bg-gradient-to-br from-transparent via-pink-50/35 to-slate-50/50">
+      <section className="relative overflow-hidden border-b border-zinc-100 bg-transparent">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-bold uppercase tracking-wider shadow-sm">
-              <MinimalPigIcon className="w-4 h-4 text-pink-500" /> ARNON SHOP · Minimalist Edition
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-50 border border-pink-100 text-pink-600 text-xs font-bold uppercase tracking-wider">
+              <MinimalPigIcon className="w-4 h-4 text-pink-500" /> ARNON SHOP · Table Tennis
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-[1.08]">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-zinc-900 leading-[1.08]">
               FIND YOUR GAME.
               <br />
-              <span className="bg-gradient-to-r from-slate-900 via-pink-600 to-rose-400 bg-clip-text text-transparent">
-                BUILD YOUR RACKET.
-              </span>
+              <span className="text-pink-500">BUILD YOUR RACKET.</span>
             </h1>
-            <p className="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
+            <p className="text-base sm:text-lg text-zinc-600 max-w-xl leading-relaxed">
               ร้านจำหน่ายไม้ปิงปอง ยางปิงปอง และอุปกรณ์แข่งขันลิขสิทธิ์แท้ พร้อมระบบ{" "}
-              <strong className="text-slate-900">Custom Racket Builder</strong> ที่วิเคราะห์ความเข้ากันได้และคำนวณราคาแบบ Real-time
+              <strong className="text-zinc-900">Custom Racket Builder</strong> ที่วิเคราะห์ความเข้ากันได้และคำนวณราคาแบบ Real-time
             </p>
             <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <Link
                 href="/shop"
-                className="px-7 py-3.5 rounded-full bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 transition-all inline-flex items-center gap-2 shadow-sm"
+                className="px-7 py-3.5 rounded-full bg-zinc-900 text-white text-sm font-bold hover:bg-zinc-800 transition-all inline-flex items-center gap-2"
               >
                 Shop Now <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/custom-racket"
-                className="px-7 py-3.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white text-sm font-bold hover:from-pink-600 hover:to-rose-600 transition-all inline-flex items-center gap-2 shadow-lg shadow-pink-500/20"
+                className="px-7 py-3.5 rounded-full bg-pink-500 text-white text-sm font-bold hover:bg-pink-600 transition-all inline-flex items-center gap-2"
               >
                 <Wrench className="w-4 h-4" /> Build Your Racket
               </Link>
@@ -129,9 +127,8 @@ export default async function HomePage() {
           </div>
 
           <div className="lg:col-span-6 relative">
-            <div className="relative bg-gradient-to-br from-slate-900 via-slate-800 to-pink-950 rounded-3xl p-8 sm:p-10 overflow-hidden shadow-2xl">
-              <div className="absolute -top-20 -right-20 w-64 h-64 bg-pink-500/25 rounded-full blur-3xl" />
-              <MinimalPigIcon className="w-24 h-24 text-pink-300/10 absolute -bottom-4 -left-4 pointer-events-none" />
+            <div className="relative bg-zinc-900 rounded-3xl p-8 sm:p-10 overflow-hidden shadow-xl">
+              <MinimalPigIcon className="w-24 h-24 text-white/5 absolute -bottom-4 -left-4 pointer-events-none" />
               <div className="grid grid-cols-2 gap-6 items-center relative z-10">
                 <div className="space-y-4">
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-pink-300">
@@ -140,21 +137,21 @@ export default async function HomePage() {
                   <h3 className="text-2xl font-extrabold text-white leading-tight">
                     Viscaria ALC + Tenergy 05
                   </h3>
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-xs text-zinc-300 leading-relaxed">
                     คอมโบระดับแชมป์โลก Speed 93 · Spin 96 · Control 78 พร้อมบริการตัด-ติดยางฟรี
                   </p>
                   <Link
                     href="/custom-racket"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 px-4 py-2.5 rounded-full transition-all shadow-sm"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-pink-500 hover:bg-pink-600 px-4 py-2.5 rounded-full transition-colors"
                   >
                     จัดเซ็ตนี้เลย <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
-                <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
+                <div className="bg-white rounded-2xl p-4">
                   <img
                     src="/images/products/blade-alc.svg"
                     alt="Pro Carbon Table Tennis Racket"
-                    className="w-full h-48 object-contain drop-shadow-xl"
+                    className="w-full h-48 object-contain"
                   />
                 </div>
               </div>
@@ -243,22 +240,22 @@ export default async function HomePage() {
 
       {/* PROMOTIONAL BANNER */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="rounded-3xl bg-gradient-to-r from-slate-900 via-slate-800 to-pink-900 text-white p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden">
-          <MinimalPigIcon className="w-36 h-36 text-pink-300/10 absolute -right-6 -bottom-6 pointer-events-none" />
+        <div className="rounded-3xl bg-zinc-900 text-white p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden">
+          <MinimalPigIcon className="w-36 h-36 text-white/5 absolute -right-6 -bottom-6 pointer-events-none" />
           <div className="space-y-3 max-w-xl relative z-10">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xs font-bold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-500 text-white text-xs font-bold uppercase tracking-wider">
               <MinimalPigIcon className="w-3.5 h-3.5" /> Custom Racket Studio
             </span>
             <h2 className="text-2xl sm:text-4xl font-black leading-tight">
               ไม่แน่ใจว่าไม้กับยางเข้ากันไหม?
             </h2>
-            <p className="text-sm sm:text-base text-slate-300">
+            <p className="text-sm sm:text-base text-zinc-300">
               ลองใช้ระบบประกอบไม้ 5 ขั้นตอนของเรา พร้อมระบบ Compatibility Check ที่วิเคราะห์ Speed / Spin / Control ให้แบบ Real-time
             </p>
           </div>
           <Link
             href="/custom-racket"
-            className="shrink-0 px-8 py-4 rounded-full bg-white text-slate-900 font-extrabold text-sm hover:bg-pink-50 transition-colors relative z-10 inline-flex items-center gap-2 shadow-lg"
+            className="shrink-0 px-8 py-4 rounded-full bg-white text-zinc-900 font-extrabold text-sm hover:bg-pink-50 transition-colors relative z-10 inline-flex items-center gap-2"
           >
             <Wrench className="w-4 h-4 text-pink-500" /> เริ่มประกอบไม้ของคุณ
           </Link>

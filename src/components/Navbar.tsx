@@ -35,7 +35,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
       {/* Top thin announcement bar */}
-      <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-pink-950 text-white text-[11px] font-medium py-1.5 px-4 text-center tracking-wide flex items-center justify-center gap-1.5">
+      <div className="bg-zinc-900 text-zinc-100 text-[11px] font-medium py-1.5 px-4 text-center tracking-wide flex items-center justify-center gap-1.5">
         <MinimalPigIcon className="w-3.5 h-3.5 text-pink-300 shrink-0" />
         <span>FREE ASSEMBLY &amp; EDGE TAPE FOR ALL CUSTOM RACKETS · ใช้โค้ด{" "}
         <span className="text-pink-300 font-bold">PIGGY10</span> ลดทันที 10%</span>
