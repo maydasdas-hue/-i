@@ -38,7 +38,7 @@ export function Footer() {
           <ul className="space-y-2.5 text-sm">
             <li><Link href="/account" className="hover:text-rose-400 transition-colors">ติดตามสถานะคำสั่งซื้อ</Link></li>
             <li><Link href="/cart" className="hover:text-rose-400 transition-colors">ตะกร้าสินค้า &amp; ชำระเงิน</Link></li>
-            <li><Link href="/about" className="hover:text-rose-400 transition-colors">เกี่ยวกับ PIGGY PONG</Link></li>
+            <li><Link href="/about" className="hover:text-rose-400 transition-colors">เกี่ยวกับ ARNON SHOP</Link></li>
             <li><Link href="/about#pdpa" className="hover:text-rose-400 transition-colors">นโยบายความเป็นส่วนตัว (PDPA)</Link></li>
           </ul>
         </div>
@@ -56,14 +56,14 @@ export function Footer() {
             </li>
             <li className="flex items-center gap-2.5">
               <Mail className="w-4 h-4 text-rose-500 shrink-0" />
-              <span>support@piggypong.com</span>
+              <span>support@arnonshop.com</span>
             </li>
           </ul>
         </div>
       </div>
 
       <div className="border-t border-slate-800/80 py-5 px-4 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} PIGGY PONG Table Tennis Shop. All rights reserved.
+        © {new Date().getFullYear()} ARNON SHOP Table Tennis Shop. All rights reserved.
       </div>
     </footer>
   );

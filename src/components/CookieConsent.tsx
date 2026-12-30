@@ -28,7 +28,7 @@ export function CookieConsent() {
         <div className="space-y-2.5">
           <h4 className="text-sm font-bold text-slate-900">นโยบายคุกกี้และความเป็นส่วนตัว (PDPA)</h4>
           <p className="text-xs text-slate-600 leading-relaxed">
-            PIGGY PONG ใช้คุกกี้ที่จำเป็นต่อการทำงานของระบบตะกร้าสินค้าและการเข้าสู่ระบบ เพื่อมอบประสบการณ์การใช้งานที่ดีที่สุด{" "}
+            ARNON SHOP ใช้คุกกี้ที่จำเป็นต่อการทำงานของระบบตะกร้าสินค้าและการเข้าสู่ระบบ เพื่อมอบประสบการณ์การใช้งานที่ดีที่สุด{" "}
             <Link href="/about#pdpa" className="text-rose-600 underline font-medium">
               อ่านเพิ่มเติม
             </Link>

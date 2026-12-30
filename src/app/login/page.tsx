@@ -56,7 +56,7 @@ export default function LoginPage() {
         <div className="text-center space-y-2">
           <PiggyLogo size="md" className="mx-auto" />
           <h1 className="text-2xl font-black text-slate-900 pt-2">
-            {mode === "login" ? "เข้าสู่ระบบสมาชิก" : "สมัครสมาชิก PIGGY PONG"}
+            {mode === "login" ? "เข้าสู่ระบบสมาชิก" : "สมัครสมาชิก ARNON SHOP"}
           </h1>
         </div>
 

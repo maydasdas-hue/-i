@@ -6,7 +6,7 @@ import { Footer } from "@/components/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
 
 export const metadata: Metadata = {
-  title: "PIGGY PONG | Pro Table Tennis & Custom Racket Builder",
+  title: "ARNON SHOP | Pro Table Tennis & Custom Racket Builder",
   description:
     "ร้านจำหน่ายไม้ปิงปอง ยางปิงปอง และอุปกรณ์เทเบิลเทนนิสระดับมืออาชีพ พร้อมระบบประกอบไม้ปิงปองอัจฉริยะ Custom Racket Builder",
 };

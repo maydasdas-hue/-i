@@ -285,7 +285,7 @@ function CheckoutContent() {
                 <div className="w-32 h-32 mx-auto bg-white border border-slate-300 rounded-xl flex items-center justify-center">
                   <QrCode className="w-20 h-20 text-slate-800" />
                 </div>
-                <div className="text-xs font-bold text-slate-900">PromptPay: 081-999-8888 (PIGGY PONG)</div>
+                <div className="text-xs font-bold text-slate-900">PromptPay: 081-999-8888 (ARNON SHOP)</div>
                 <p className="text-[11px] text-amber-700 bg-amber-50 p-2 rounded-lg">
                   Demo Mode: โครงสร้างพร้อมเชื่อมต่อ Omise/GB Prime Pay QR API จริง สถานะจะรอตรวจสอบจนกว่าจะมี Webhook หรือแนบสลิป
                 </p>
