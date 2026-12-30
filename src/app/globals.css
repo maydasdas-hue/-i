@@ -48,3 +48,29 @@ body {
   animation-iteration-count: infinite;
   will-change: transform;
 }
+
+@keyframes flowCurve {
+  0% {
+    stroke-dashoffset: 1800;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.pink-flow-line-1 {
+  stroke-dasharray: 280 1520;
+  animation: flowCurve 10s linear infinite;
+}
+
+.pink-flow-line-2 {
+  stroke-dasharray: 220 1580;
+  animation: flowCurve 13s linear infinite;
+  animation-delay: -4s;
+}
+
+.pink-flow-line-3 {
+  stroke-dasharray: 340 1460;
+  animation: flowCurve 16s linear infinite;
+  animation-delay: -8s;
+}

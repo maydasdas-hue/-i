@@ -5,6 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
 import { PinkSnowfall } from "@/components/PinkSnowfall";
+import { PinkMotionLines } from "@/components/PinkMotionLines";
 
 export const metadata: Metadata = {
   title: "ARNON SHOP | Pro Table Tennis & Custom Racket Builder",
@@ -21,6 +22,7 @@ export default function RootLayout({
     <html lang="th">
       <body className="font-sans bg-white text-slate-900 min-h-screen flex flex-col">
         <CartProvider>
+          <PinkMotionLines />
           <PinkSnowfall />
           <Navbar />
           <main className="flex-1 relative z-10">{children}</main>
