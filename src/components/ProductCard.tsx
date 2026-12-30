@@ -52,9 +52,9 @@ export function ProductCard({ product }: { product: ProductCardData }) {
   return (
     <Link
       href={`/product/${product.slug}`}
-      className="group bg-white border border-pink-100/80 rounded-2xl overflow-hidden hover:border-pink-300 hover:shadow-lg hover:shadow-pink-500/5 transition-all duration-300 flex flex-col"
+      className="group bg-white border border-pink-100 rounded-2xl overflow-hidden hover:border-pink-300 hover:shadow-lg hover:shadow-pink-500/5 transition-all duration-300 flex flex-col"
     >
-      <div className="relative aspect-square bg-pink-50/35 overflow-hidden p-4">
+      <div className="relative aspect-square bg-slate-50/80 overflow-hidden p-5">
         <img
           src={product.images[0] || "/images/products/blade-alc.svg"}
           alt={product.name}
@@ -63,19 +63,19 @@ export function ProductCard({ product }: { product: ProductCardData }) {
         />
         <div className="absolute top-3 left-3 flex flex-col gap-1.5">
           {product.isBestSeller && (
-            <span className="px-2.5 py-0.5 rounded-full bg-pink-500 text-white text-[10px] font-bold uppercase tracking-wider">
-              Best Seller
+            <span className="px-2.5 py-0.5 rounded-full bg-pink-500 text-white text-[10px] font-bold uppercase tracking-wider shadow-sm">
+              ขายดี
             </span>
           )}
           {product.isNewArrival && (
-            <span className="px-2.5 py-0.5 rounded-full bg-slate-900 text-white text-[10px] font-bold uppercase tracking-wider">
-              New Arrival
+            <span className="px-2.5 py-0.5 rounded-full bg-zinc-900 text-white text-[10px] font-bold uppercase tracking-wider shadow-sm">
+              มาใหม่
             </span>
           )}
         </div>
         {!inStock && (
-          <div className="absolute inset-0 bg-white/70 backdrop-blur-[1px] flex items-center justify-center">
-            <span className="px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-bold">
+          <div className="absolute inset-0 bg-white/75 backdrop-blur-[1px] flex items-center justify-center">
+            <span className="px-3.5 py-1.5 rounded-full bg-zinc-900 text-white text-xs font-bold">
               สินค้าหมด
             </span>
           </div>
@@ -83,35 +83,40 @@ export function ProductCard({ product }: { product: ProductCardData }) {
       </div>
 
       <div className="p-4 flex-1 flex flex-col justify-between gap-3">
-        <div>
-          <div className="flex items-center justify-between gap-2 mb-1">
+        <div className="space-y-1">
+          <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-pink-500">
               {product.brand.name}
             </span>
             {product.attributes?.bladeSpeedClass && (
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700">
                 {product.attributes.bladeSpeedClass}
               </span>
             )}
           </div>
-          <h3 className="font-bold text-slate-900 text-sm line-clamp-2 group-hover:text-pink-600 transition-colors">
+
+          <h3 className="font-bold text-zinc-900 text-sm sm:text-base line-clamp-2 group-hover:text-pink-600 transition-colors">
             {product.name}
           </h3>
-          {product.avgRating ? (
-            <div className="flex items-center gap-1 mt-1.5 text-xs text-amber-500">
-              <Star className="w-3.5 h-3.5 fill-amber-400" />
-              <span className="font-semibold text-slate-700">{product.avgRating}</span>
-            </div>
-          ) : null}
+
+          <div className="flex items-center justify-between text-xs text-zinc-500">
+            <span>{product.category.name}</span>
+            {product.avgRating ? (
+              <span className="inline-flex items-center gap-1 text-amber-500 font-semibold">
+                <Star className="w-3.5 h-3.5 fill-amber-400" />
+                <span className="text-zinc-700">{product.avgRating}</span>
+              </span>
+            ) : null}
+          </div>
         </div>
 
-        <div className="flex items-center justify-between pt-2 border-t border-slate-100">
-          <div>
-            <div className="text-base font-extrabold text-slate-900">{formatTHB(product.price)}</div>
+        <div className="pt-3 border-t border-zinc-100 space-y-2.5">
+          <div className="flex items-baseline gap-2">
+            <span className="text-lg font-black text-zinc-900">{formatTHB(product.price)}</span>
             {product.compareAtPrice && product.compareAtPrice > product.price && (
-              <div className="text-xs text-slate-400 line-through">
+              <span className="text-xs text-zinc-400 line-through">
                 {formatTHB(product.compareAtPrice)}
-              </div>
+              </span>
             )}
           </div>
 
@@ -119,10 +124,10 @@ export function ProductCard({ product }: { product: ProductCardData }) {
             type="button"
             disabled={!inStock}
             onClick={handleQuickAdd}
-            className="p-2.5 rounded-xl bg-slate-900 text-white hover:bg-pink-500 disabled:bg-slate-200 disabled:text-slate-400 transition-colors"
-            title="เพิ่มลงตะกร้า"
+            className="w-full py-2.5 px-3 rounded-xl bg-zinc-900 text-white text-xs font-bold hover:bg-pink-500 disabled:bg-zinc-200 disabled:text-zinc-400 transition-colors inline-flex items-center justify-center gap-1.5"
           >
-            <ShoppingBag className="w-4 h-4" />
+            <ShoppingBag className="w-3.5 h-3.5" />
+            {inStock ? "เพิ่มลงตะกร้า" : "สินค้าหมด"}
           </button>
         </div>
       </div>
