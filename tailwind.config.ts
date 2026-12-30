@@ -10,14 +10,16 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          red: "#E11D48",
-          "red-hover": "#BE123C",
+          red: "#EC4899",
+          "red-hover": "#DB2777",
+          pink: "#F472B6",
+          "pink-soft": "#FDF2F8",
           black: "#0F172A",
           charcoal: "#1E293B",
           slate: "#475569",
           muted: "#94A3B8",
-          border: "#E2E8F0",
-          surface: "#F8FAFC",
+          border: "#F1E4EA",
+          surface: "#FFFBFD",
         },
       },
       fontFamily: {

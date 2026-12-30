@@ -52,9 +52,9 @@ export function ProductCard({ product }: { product: ProductCardData }) {
   return (
     <Link
       href={`/product/${product.slug}`}
-      className="group bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-slate-300 hover:shadow-lg transition-all duration-300 flex flex-col"
+      className="group bg-white border border-pink-100/80 rounded-2xl overflow-hidden hover:border-pink-300 hover:shadow-lg hover:shadow-pink-500/5 transition-all duration-300 flex flex-col"
     >
-      <div className="relative aspect-square bg-slate-50 overflow-hidden p-4">
+      <div className="relative aspect-square bg-pink-50/35 overflow-hidden p-4">
         <img
           src={product.images[0] || "/images/products/blade-alc.svg"}
           alt={product.name}
@@ -63,7 +63,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
         />
         <div className="absolute top-3 left-3 flex flex-col gap-1.5">
           {product.isBestSeller && (
-            <span className="px-2.5 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full bg-pink-500 text-white text-[10px] font-bold uppercase tracking-wider">
               Best Seller
             </span>
           )}
@@ -85,7 +85,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
       <div className="p-4 flex-1 flex flex-col justify-between gap-3">
         <div>
           <div className="flex items-center justify-between gap-2 mb-1">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-rose-600">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-pink-500">
               {product.brand.name}
             </span>
             {product.attributes?.bladeSpeedClass && (
@@ -94,7 +94,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
               </span>
             )}
           </div>
-          <h3 className="font-bold text-slate-900 text-sm line-clamp-2 group-hover:text-rose-600 transition-colors">
+          <h3 className="font-bold text-slate-900 text-sm line-clamp-2 group-hover:text-pink-600 transition-colors">
             {product.name}
           </h3>
           {product.avgRating ? (
@@ -119,7 +119,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
             type="button"
             disabled={!inStock}
             onClick={handleQuickAdd}
-            className="p-2.5 rounded-xl bg-slate-900 text-white hover:bg-rose-600 disabled:bg-slate-200 disabled:text-slate-400 transition-colors"
+            className="p-2.5 rounded-xl bg-slate-900 text-white hover:bg-pink-500 disabled:bg-slate-200 disabled:text-slate-400 transition-colors"
             title="เพิ่มลงตะกร้า"
           >
             <ShoppingBag className="w-4 h-4" />

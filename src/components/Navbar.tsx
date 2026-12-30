@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { Search, ShoppingBag, User, Menu, X, ShieldCheck, Wrench } from "lucide-react";
-import { PiggyLogo } from "./PiggyLogo";
+import { PiggyLogo, MinimalPigIcon } from "./PiggyLogo";
 import { useCart } from "@/context/CartContext";
 
 export function Navbar() {
@@ -35,9 +35,10 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
       {/* Top thin announcement bar */}
-      <div className="bg-slate-900 text-white text-[11px] font-medium py-1.5 px-4 text-center tracking-wide">
-        FREE ASSEMBLY &amp; EDGE TAPE FOR ALL CUSTOM RACKETS · ใช้โค้ด{" "}
-        <span className="text-rose-400 font-bold">PIGGY10</span> ลดทันที 10%
+      <div className="bg-pink-50 text-pink-900 border-b border-pink-100 text-[11px] font-semibold py-1.5 px-4 text-center tracking-wide flex items-center justify-center gap-1.5">
+        <MinimalPigIcon className="w-3.5 h-3.5 text-pink-500 shrink-0" />
+        <span>FREE ASSEMBLY &amp; EDGE TAPE FOR ALL CUSTOM RACKETS · ใช้โค้ด{" "}
+        <span className="text-pink-600 font-extrabold">PIGGY10</span> ลดทันที 10%</span>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
@@ -55,10 +56,10 @@ export function Navbar() {
                   href={link.href}
                   className={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-colors inline-flex items-center gap-1.5 ${
                     link.highlight
-                      ? "text-rose-600 hover:bg-rose-50"
+                      ? "text-pink-600 hover:bg-pink-50"
                       : active
-                      ? "text-slate-900 bg-slate-100"
-                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                      ? "text-slate-900 bg-pink-50/70"
+                      : "text-slate-600 hover:text-slate-900 hover:bg-pink-50/50"
                   }`}
                 >
                   {link.highlight && <Wrench className="w-3.5 h-3.5" />}
@@ -77,7 +78,7 @@ export function Navbar() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="ค้นหาไม้, ยาง, แบรนด์ (เช่น Viscaria, Tenergy)..."
-            className="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-full focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 transition-all"
+            className="w-full pl-10 pr-4 py-2 text-sm bg-pink-50/40 border border-pink-100 rounded-full focus:outline-none focus:ring-2 focus:ring-pink-400/25 focus:border-pink-400 transition-all"
           />
         </form>
 
@@ -111,7 +112,7 @@ export function Navbar() {
           >
             <ShoppingBag className="w-5 h-5" />
             {totalItems > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">
+              <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-pink-500 text-white text-[10px] font-bold flex items-center justify-center">
                 {totalItems}
               </span>
             )}
