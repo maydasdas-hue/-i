@@ -80,7 +80,7 @@ export default async function HomePage() {
         </div>
       )}
       {/* HERO SECTION */}
-      <section className="relative overflow-hidden border-b border-zinc-100 bg-transparent">
+      <section className="relative overflow-hidden border-b border-pink-100/80 bg-[#FFEFF5]/70">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-50 border border-pink-100 text-pink-600 text-xs font-bold uppercase tracking-wider">
@@ -161,7 +161,7 @@ export default async function HomePage() {
       </section>
 
       {/* TRUST BAR */}
-      <section className="border-b border-slate-100 bg-white/80 backdrop-blur-[2px]">
+      <section className="border-b border-pink-100 bg-white/90 backdrop-blur-[2px]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
           <div className="flex items-center gap-3.5">
             <div className="p-2.5 rounded-xl bg-slate-100 text-slate-900">
@@ -281,7 +281,7 @@ export default async function HomePage() {
       </section>
 
       {/* FEATURED BRANDS */}
-      <section id="brands" className="bg-slate-50 border-y border-slate-200/80 py-14 mt-8">
+      <section id="brands" className="bg-sky-50/70 border-y border-sky-100 py-14 mt-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
             <span className="text-xs font-bold uppercase tracking-widest text-rose-600">Official Partners</span>

@@ -20,7 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="th">
-      <body className="font-sans bg-white text-slate-900 min-h-screen flex flex-col">
+      <body className="font-sans bg-[#FFF5F8] text-slate-900 min-h-screen flex flex-col">
         <CartProvider>
           <PinkMotionLines />
           <PinkSnowfall />
