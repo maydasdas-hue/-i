@@ -80,16 +80,18 @@ export default async function HomePage() {
         </div>
       )}
       {/* HERO SECTION */}
-      <section className="relative overflow-hidden border-b border-pink-100 bg-gradient-to-b from-pink-50/70 via-white to-white">
+      <section className="relative overflow-hidden border-b border-slate-100 bg-gradient-to-br from-white via-pink-50/40 to-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-50 border border-pink-200/80 text-pink-600 text-xs font-bold uppercase tracking-wider">
-              <MinimalPigIcon className="w-4 h-4 text-pink-500" /> ARNON SHOP · Minimalist Pink Edition
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-bold uppercase tracking-wider shadow-sm">
+              <MinimalPigIcon className="w-4 h-4 text-pink-500" /> ARNON SHOP · Minimalist Edition
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-[1.08]">
               FIND YOUR GAME.
               <br />
-              <span className="text-pink-500">BUILD YOUR RACKET.</span>
+              <span className="bg-gradient-to-r from-slate-900 via-pink-600 to-rose-400 bg-clip-text text-transparent">
+                BUILD YOUR RACKET.
+              </span>
             </h1>
             <p className="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
               ร้านจำหน่ายไม้ปิงปอง ยางปิงปอง และอุปกรณ์แข่งขันลิขสิทธิ์แท้ พร้อมระบบ{" "}
@@ -104,7 +106,7 @@ export default async function HomePage() {
               </Link>
               <Link
                 href="/custom-racket"
-                className="px-7 py-3.5 rounded-full bg-pink-500 text-white text-sm font-bold hover:bg-pink-600 transition-all inline-flex items-center gap-2 shadow-lg shadow-pink-500/25"
+                className="px-7 py-3.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white text-sm font-bold hover:from-pink-600 hover:to-rose-600 transition-all inline-flex items-center gap-2 shadow-lg shadow-pink-500/20"
               >
                 <Wrench className="w-4 h-4" /> Build Your Racket
               </Link>
@@ -127,32 +129,32 @@ export default async function HomePage() {
           </div>
 
           <div className="lg:col-span-6 relative">
-            <div className="relative bg-gradient-to-br from-pink-500 to-rose-400 rounded-3xl p-8 sm:p-10 overflow-hidden shadow-2xl shadow-pink-500/20">
-              <div className="absolute -top-16 -right-16 w-56 h-56 bg-white/15 rounded-full blur-2xl" />
-              <MinimalPigIcon className="w-24 h-24 text-white/10 absolute -bottom-4 -left-4 pointer-events-none" />
+            <div className="relative bg-gradient-to-br from-slate-900 via-slate-800 to-pink-950 rounded-3xl p-8 sm:p-10 overflow-hidden shadow-2xl">
+              <div className="absolute -top-20 -right-20 w-64 h-64 bg-pink-500/25 rounded-full blur-3xl" />
+              <MinimalPigIcon className="w-24 h-24 text-pink-300/10 absolute -bottom-4 -left-4 pointer-events-none" />
               <div className="grid grid-cols-2 gap-6 items-center relative z-10">
                 <div className="space-y-4">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-pink-100">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-pink-300">
                     <Sparkles className="w-3.5 h-3.5" /> Featured Setup
                   </span>
                   <h3 className="text-2xl font-extrabold text-white leading-tight">
                     Viscaria ALC + Tenergy 05
                   </h3>
-                  <p className="text-xs text-pink-50 leading-relaxed">
+                  <p className="text-xs text-slate-300 leading-relaxed">
                     คอมโบระดับแชมป์โลก Speed 93 · Spin 96 · Control 78 พร้อมบริการตัด-ติดยางฟรี
                   </p>
                   <Link
                     href="/custom-racket"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-pink-600 bg-white hover:bg-pink-50 px-4 py-2.5 rounded-full transition-colors shadow-sm"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-400 hover:to-rose-400 px-4 py-2.5 rounded-full transition-all shadow-sm"
                   >
                     จัดเซ็ตนี้เลย <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
-                <div className="bg-white/95 rounded-2xl p-4 shadow-inner">
+                <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
                   <img
                     src="/images/products/blade-alc.svg"
                     alt="Pro Carbon Table Tennis Racket"
-                    className="w-full h-48 object-contain drop-shadow-md"
+                    className="w-full h-48 object-contain drop-shadow-xl"
                   />
                 </div>
               </div>
@@ -241,24 +243,24 @@ export default async function HomePage() {
 
       {/* PROMOTIONAL BANNER */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="rounded-3xl bg-pink-50 border border-pink-200/80 text-slate-900 p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden">
-          <MinimalPigIcon className="w-36 h-36 text-pink-200/60 absolute -right-6 -bottom-6 pointer-events-none" />
+        <div className="rounded-3xl bg-gradient-to-r from-slate-900 via-slate-800 to-pink-900 text-white p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden">
+          <MinimalPigIcon className="w-36 h-36 text-pink-300/10 absolute -right-6 -bottom-6 pointer-events-none" />
           <div className="space-y-3 max-w-xl relative z-10">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-500 text-white text-xs font-bold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xs font-bold uppercase tracking-wider">
               <MinimalPigIcon className="w-3.5 h-3.5" /> Custom Racket Studio
             </span>
-            <h2 className="text-2xl sm:text-4xl font-black leading-tight text-slate-900">
+            <h2 className="text-2xl sm:text-4xl font-black leading-tight">
               ไม่แน่ใจว่าไม้กับยางเข้ากันไหม?
             </h2>
-            <p className="text-sm sm:text-base text-slate-600">
+            <p className="text-sm sm:text-base text-slate-300">
               ลองใช้ระบบประกอบไม้ 5 ขั้นตอนของเรา พร้อมระบบ Compatibility Check ที่วิเคราะห์ Speed / Spin / Control ให้แบบ Real-time
             </p>
           </div>
           <Link
             href="/custom-racket"
-            className="shrink-0 px-8 py-4 rounded-full bg-pink-500 text-white font-extrabold text-sm hover:bg-pink-600 transition-colors relative z-10 inline-flex items-center gap-2 shadow-lg shadow-pink-500/20"
+            className="shrink-0 px-8 py-4 rounded-full bg-white text-slate-900 font-extrabold text-sm hover:bg-pink-50 transition-colors relative z-10 inline-flex items-center gap-2 shadow-lg"
           >
-            <Wrench className="w-4 h-4" /> เริ่มประกอบไม้ของคุณ
+            <Wrench className="w-4 h-4 text-pink-500" /> เริ่มประกอบไม้ของคุณ
           </Link>
         </div>
       </section>

@@ -35,10 +35,10 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
       {/* Top thin announcement bar */}
-      <div className="bg-pink-50 text-pink-900 border-b border-pink-100 text-[11px] font-semibold py-1.5 px-4 text-center tracking-wide flex items-center justify-center gap-1.5">
-        <MinimalPigIcon className="w-3.5 h-3.5 text-pink-500 shrink-0" />
+      <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-pink-950 text-white text-[11px] font-medium py-1.5 px-4 text-center tracking-wide flex items-center justify-center gap-1.5">
+        <MinimalPigIcon className="w-3.5 h-3.5 text-pink-300 shrink-0" />
         <span>FREE ASSEMBLY &amp; EDGE TAPE FOR ALL CUSTOM RACKETS · ใช้โค้ด{" "}
-        <span className="text-pink-600 font-extrabold">PIGGY10</span> ลดทันที 10%</span>
+        <span className="text-pink-300 font-bold">PIGGY10</span> ลดทันที 10%</span>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
@@ -78,7 +78,7 @@ export function Navbar() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="ค้นหาไม้, ยาง, แบรนด์ (เช่น Viscaria, Tenergy)..."
-            className="w-full pl-10 pr-4 py-2 text-sm bg-pink-50/40 border border-pink-100 rounded-full focus:outline-none focus:ring-2 focus:ring-pink-400/25 focus:border-pink-400 transition-all"
+            className="w-full pl-10 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-full focus:outline-none focus:ring-2 focus:ring-pink-400/20 focus:border-pink-400 transition-all"
           />
         </form>
 
