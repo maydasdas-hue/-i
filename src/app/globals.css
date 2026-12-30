@@ -3,13 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --background: #f0f2f5;
-  --foreground: #050505;
+  --background: #ffffff;
+  --foreground: #0f172a;
 }
 
 body {
-  background-color: #f0f2f5;
-  color: #050505;
+  background-color: #ffffff;
+  color: #0f172a;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
 }
