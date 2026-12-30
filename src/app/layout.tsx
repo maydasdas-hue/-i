@@ -23,7 +23,7 @@ export default function RootLayout({
         <CartProvider>
           <PinkSnowfall />
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 relative z-10">{children}</main>
           <Footer />
           <CookieConsent />
         </CartProvider>

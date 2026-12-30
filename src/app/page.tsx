@@ -73,14 +73,14 @@ export default async function HomePage() {
     : newArrivalsRaw.map(mapProduct);
 
   return (
-    <div className="bg-white">
+    <div className="bg-transparent">
       {dbError && (
         <div className="bg-amber-50 border-b border-amber-200 px-4 py-3 text-center text-xs font-semibold text-amber-800">
           ไม่สามารถเชื่อมต่อฐานข้อมูลได้ในขณะนี้ — กรุณาตรวจสอบค่า DATABASE_URL ใน Environment Variables ของ Vercel และรัน prisma db push / db:seed
         </div>
       )}
       {/* HERO SECTION */}
-      <section className="relative overflow-hidden border-b border-slate-100 bg-gradient-to-br from-white via-pink-50/40 to-slate-50">
+      <section className="relative overflow-hidden border-b border-slate-100 bg-gradient-to-br from-transparent via-pink-50/35 to-slate-50/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-bold uppercase tracking-wider shadow-sm">
@@ -164,7 +164,7 @@ export default async function HomePage() {
       </section>
 
       {/* TRUST BAR */}
-      <section className="border-b border-slate-100 bg-white">
+      <section className="border-b border-slate-100 bg-white/80 backdrop-blur-[2px]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
           <div className="flex items-center gap-3.5">
             <div className="p-2.5 rounded-xl bg-slate-100 text-slate-900">
